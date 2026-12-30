@@ -164,6 +164,14 @@ namespace FarmShare
             // Authorization
             builder.Services.AddAuthorization();
 
+            builder.Services.AddScoped<EquipmentRepository>();
+            builder.Services.AddScoped<IEquipmentService, EquipmentService>();
+
+            builder.Services.AddScoped<PaymentRepository>();
+            builder.Services.AddScoped<IPaymentService, PaymentService>();
+
+            builder.Services.AddHttpClient();
+
             var app = builder.Build();
 
             // Seed initial Admin account

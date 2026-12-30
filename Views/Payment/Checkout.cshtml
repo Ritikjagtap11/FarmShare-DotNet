@@ -1,0 +1,59 @@
+﻿@model FarmShare.DTOs.CheckoutVm
+@using FarmShare.Enums
+
+@{
+    ViewData["Title"] = "Payment Checkout";
+
+    var verifyUrl = Url.Action("Verify", "Payment",
+        new { bookingId = Model.BookingId });
+
+    var bookingUrl = Url.Action("Details", "Booking",
+        new { id = Model.BookingId });
+}
+
+<h1>Payment Checkout</h1>
+
+<div class="payment-card">
+
+    <p>Booking ID: @Model.BookingId</p>
+
+    <h2>₹@Model.Amount.ToString("N2")</h2>
+
+    <p>
+        Payment Status:
+        @(Model.PaymentStatus?.ToString() ?? "Not Started")
+    </p>
+
+    @if (Model.PaymentStatus == PaymentStatus.Paid)
+    {
+        <p>Payment completed successfully.</p>
+    }
+    else
+    {
+        <form id="payment-form"
+              asp-controller="Payment"
+              asp-action="CreateOrder"
+              asp-route-bookingId="@Model.BookingId"
+              asp-antiforgery="true"
+              data-verify-url="@verifyUrl"
+              data-booking-url="@bookingUrl"
+              method="post">
+
+            <button type="button" id="pay-button">
+                Pay ₹@Model.Amount.ToString("N2")
+            </button>
+
+        </form>
+    }
+
+    <p id="payment-message" role="status"></p>
+
+</div>
+
+@section Scripts {
+
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+    <script src="~/js/payment.js"
+            asp-append-version="true"></script>
+}
