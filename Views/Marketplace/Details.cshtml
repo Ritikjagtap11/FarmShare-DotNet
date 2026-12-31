@@ -1,0 +1,175 @@
+﻿@model FarmShare.DTOs.EquipmentDetailsVm
+
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+@section Styles {
+    <link rel="stylesheet"
+          href="~/css/marketplace.css"
+          asp-append-version="true" />
+}
+
+<div class="equipment-details-container">
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Success"]
+        </div>
+    }
+
+    <a asp-controller="Marketplace"
+       asp-action="Index"
+       class="back-link">
+        ← Back to Marketplace
+    </a>
+
+    <div class="equipment-details-grid">
+
+        <!-- Equipment Image -->
+        <div class="equipment-details-image">
+
+            <img src="@(string.IsNullOrWhiteSpace(Model.ImageUrl)
+                 ? Url.Content("~/images/default-equipment.jpg")
+                 : Model.ImageUrl)"
+                 alt="@Model.Name"
+                 class="equipment-detail-image" />
+
+        </div>
+
+        <!-- Equipment Information -->
+        <div class="equipment-details-info">
+
+            <span class="availability-badge">
+                Available for Rent
+            </span>
+
+            <h1>@Model.Name</h1>
+
+            <p class="equipment-meta">
+                @Model.Category | @Model.Location
+            </p>
+
+            <div class="equipment-rating">
+                <span class="rating-star">★</span>
+
+                @if (Model.TotalReviews > 0)
+                {
+                    <strong>
+                        @Model.AverageRating.ToString("0.0")
+                    </strong>
+
+                    <span>
+                        (@Model.TotalReviews reviews)
+                    </span>
+                }
+                else
+                {
+                    <span>No reviews yet</span>
+                }
+            </div>
+
+            <div class="equipment-price">
+                ₹@Model.PricePerDay.ToString("N0")
+                <span>/ day</span>
+            </div>
+
+            <hr />
+
+            <h4>Description</h4>
+
+            <p>@Model.Description</p>
+
+            <div class="provider-info">
+                <h4>Equipment Provider</h4>
+
+                <p>@Model.ProviderName</p>
+
+                <p>Location: @Model.Location</p>
+            </div>
+
+            @if (!User.Identity?.IsAuthenticated ?? true)
+            {
+                <a asp-controller="Account"
+                   asp-action="Login"
+                   class="equipment-book-btn">
+                    Login to Book
+                </a>
+            }
+            else if (User.IsInRole("Farmer"))
+            {
+                <button type="button"
+                        class="equipment-book-btn"
+                        disabled>
+                    Booking – Coming Soon
+                </button>
+            }
+
+        </div>
+
+    </div>
+
+    <!-- Reviews Section -->
+    <section class="equipment-reviews">
+
+        <h2>Customer Reviews & Ratings</h2>
+
+        @if (Model.TotalReviews == 0)
+        {
+            <div class="empty-reviews">
+                <h4>No reviews yet</h4>
+
+                <p>
+                    Reviews from farmers will appear here.
+                </p>
+            </div>
+        }
+        else
+        {
+            <div class="review-summary">
+
+                <h2>
+                    @Model.AverageRating.ToString("0.0") / 5
+                </h2>
+
+                <p>
+                    Based on @Model.TotalReviews reviews
+                </p>
+
+            </div>
+
+            @foreach (var review in Model.Reviews)
+            {
+                <div class="review-card">
+
+                    <div class="review-header">
+
+                        <strong>@review.FarmerName</strong>
+
+                        <span>
+                            @review.CreatedAt.ToString("dd MMM yyyy")
+                        </span>
+
+                    </div>
+
+                    <div class="review-stars">
+
+                        @for (int i = 1; i <= 5; i++)
+                        {
+                            <span>
+                                @(i <= review.Rating ? "★" : "☆")
+                            </span>
+                        }
+
+                    </div>
+
+                    <p>@review.Comment</p>
+
+                </div>
+            }
+        }
+
+    </section>
+
+</div>

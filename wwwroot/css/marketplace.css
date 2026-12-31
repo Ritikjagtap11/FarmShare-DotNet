@@ -1,0 +1,273 @@
+﻿.home-hero {
+    min-height: 360px;
+    border-radius: 16px;
+    padding: 45px 35px;
+    background: linear-gradient( 90deg, rgba(23, 61, 48, 0.95), rgba(23, 61, 48, 0.35) ), url('../images/home-hero.jpg') center/cover;
+    display: flex;
+    align-items: center;
+    color: white;
+}
+
+.hero-content {
+    max-width: 550px;
+}
+
+    .hero-content h1 {
+        color: white;
+        font-size: 42px;
+        font-weight: 700;
+    }
+
+    .hero-content p {
+        font-size: 18px;
+        line-height: 1.7;
+    }
+
+.equipment-card {
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+    .equipment-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+    }
+
+.equipment-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.equipment-price {
+    color: #287346;
+    font-weight: 700;
+    font-size: 20px;
+    margin-bottom: 0;
+}
+
+@media (max-width: 768px) {
+    .home-hero {
+        min-height: 300px;
+        padding: 25px;
+    }
+
+    .hero-content h1 {
+        font-size: 30px;
+    }
+}
+
+.marketplace-filter {
+    background-color: #ffffff;
+    padding: 24px;
+    border: 1px solid #e0e7df;
+    border-radius: 12px;
+}
+
+    .marketplace-filter .form-label {
+        color: #173d30;
+        font-weight: 600;
+    }
+
+    .marketplace-filter .form-control:focus,
+    .marketplace-filter .form-select:focus {
+        border-color: #287346;
+        box-shadow: 0 0 0 3px rgba(40, 115, 70, 0.15);
+    }
+/*EQUIPMENT DETAILS PAGE*/
+
+.equipment-details-container {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 24px;
+    color: #287346;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.equipment-details-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    padding: 30px;
+    background: #ffffff;
+    border: 1px solid #e2e8e0;
+    border-radius: 16px;
+}
+
+.equipment-details-image {
+    overflow: hidden;
+    border-radius: 12px;
+    background: #f5f7f2;
+}
+
+    .equipment-details-image img {
+        width: 100%;
+        height: 420px;
+        object-fit: cover;
+    }
+
+.equipment-image-placeholder {
+    min-height: 420px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #718075;
+}
+
+    .equipment-image-placeholder span {
+        font-size: 80px;
+    }
+
+.equipment-details-info h1 {
+    color: #173d30;
+    margin: 15px 0;
+    font-size: 32px;
+    font-weight: 700;
+}
+
+.availability-badge {
+    display: inline-block;
+    background: #e5f3e8;
+    color: #287346;
+    padding: 7px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.equipment-meta {
+    color: #718075;
+    margin-bottom: 12px;
+}
+
+.equipment-rating {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.rating-star {
+    color: #e5a900;
+    font-size: 22px;
+}
+
+.equipment-price {
+    font-size: 34px;
+    font-weight: 700;
+    color: #287346;
+    margin: 20px 0;
+}
+
+    .equipment-price span {
+        font-size: 16px;
+        font-weight: 400;
+        color: #718075;
+    }
+
+.provider-info {
+    background: #f5f7f2;
+    border-radius: 10px;
+    padding: 18px;
+    margin: 20px 0;
+}
+
+    .provider-info h4 {
+        color: #173d30;
+    }
+
+.equipment-book-btn {
+    display: block;
+    width: 100%;
+    background: #287346;
+    color: white;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    text-align: center;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+    .equipment-book-btn:hover {
+        background: #173d30;
+        color: white;
+    }
+
+    .equipment-book-btn:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+
+/* Reviews */
+
+.equipment-reviews {
+    margin-top: 35px;
+    padding: 30px;
+    background: white;
+    border: 1px solid #e2e8e0;
+    border-radius: 16px;
+}
+
+    .equipment-reviews h2 {
+        color: #173d30;
+    }
+
+.empty-reviews {
+    text-align: center;
+    padding: 35px;
+    color: #718075;
+}
+
+.review-summary {
+    background: #f5f7f2;
+    padding: 20px;
+    border-radius: 10px;
+    margin: 20px 0;
+}
+
+.review-card {
+    padding: 20px 0;
+    border-bottom: 1px solid #e2e8e0;
+}
+
+.review-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+    .review-header span {
+        color: #718075;
+        font-size: 13px;
+    }
+
+.review-stars {
+    color: #e5a900;
+    font-size: 21px;
+    margin: 8px 0;
+}
+
+@media (max-width: 768px) {
+
+    .equipment-details-grid {
+        grid-template-columns: 1fr;
+        padding: 18px;
+        gap: 20px;
+    }
+
+    .equipment-details-image img {
+        height: 280px;
+    }
+
+    .equipment-image-placeholder {
+        min-height: 280px;
+    }
+}

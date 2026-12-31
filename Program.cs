@@ -28,6 +28,12 @@ namespace FarmShare
                 );
             });
 
+            //marketplace (added by piyush)
+            builder.Services.AddScoped<MarketplaceRepository>();
+
+            builder.Services.AddScoped<IMarketplaceService,
+                MarketplaceService>();
+
             // Database
             var connectionString =
                 builder.Configuration.GetConnectionString("DefaultConnection")
@@ -163,6 +169,8 @@ namespace FarmShare
 
             // Authorization
             builder.Services.AddAuthorization();
+            builder.Services.AddScoped<ReviewRepository>();
+            builder.Services.AddScoped<IReviewService, ReviewService>();
 
             builder.Services.AddScoped<EquipmentRepository>();
             builder.Services.AddScoped<IEquipmentService, EquipmentService>();

@@ -1,8 +1,94 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿@model IReadOnlyList<FarmShare.DTOs.EquipmentCardVm>
+
+@{
+    ViewData["Title"] = "Home";
+    var fallback = Url.Content("~/images/default-equipment.jpg");
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+@section Styles {
+    <link rel="stylesheet"
+          href="~/css/marketplace.css"
+          asp-append-version="true" />
+}
+
+<section class="home-hero">
+    <div class="hero-content">
+        <h1>Rent Equipment. Grow Together.</h1>
+
+        <p>
+            Find agricultural equipment from local providers
+            at affordable daily rental rates.
+        </p>
+
+        <a asp-controller="Marketplace"
+           asp-action="Index"
+           class="btn btn-success">
+            Explore Marketplace
+        </a>
+
+    </div>
+</section>
+
+<section class="mt-5">
+
+    <h2 class="mb-4">Latest Equipment</h2>
+
+    @if (Model.Count == 0)
+    {
+        <div class="alert alert-light border">
+            No equipment is currently available.
+            Please check back later.
+        </div>
+    }
+    else
+    {
+        <div class="row g-4">
+
+            @foreach (var equipment in Model)
+            {
+                var image = string.IsNullOrWhiteSpace(
+                    equipment.ImageUrl)
+                    ? fallback
+                    : equipment.ImageUrl;
+
+                <div class="col-12 col-md-6 col-lg-4">
+
+                    <div class="card equipment-card h-100">
+
+                        <img src="@image"
+                             class="card-img-top equipment-image"
+                             alt="@equipment.Name"
+                             onerror="this.onerror=null;this.src='@fallback';" />
+
+                        <div class="card-body">
+
+                            <h4>@equipment.Name</h4>
+
+                            <p class="text-muted">
+                                @equipment.Category
+                            </p>
+
+                            <p>@equipment.Location</p>
+
+                            <p class="equipment-price">
+                                ₹@(equipment.PricePerDay.ToString("N2"))
+                                / day
+                            </p>
+
+                            <a asp-controller="Marketplace"
+                               asp-action="Details"
+                               asp-route-id="@equipment.Id"
+                               class="btn btn-success w-100">
+                                View Details
+                            </a>
+
+                        </div>
+                    </div>
+
+                </div>
+            }
+
+        </div>
+    }
+
+</section>
