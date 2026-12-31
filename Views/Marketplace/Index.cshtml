@@ -1,0 +1,168 @@
+﻿@model FarmShare.DTOs.MarketplaceIndexVm
+
+@{
+    ViewData["Title"] = "Marketplace";
+    var fallback = Url.Content("~/images/default-equipment.png");
+}
+
+@section Styles {
+    <link rel="stylesheet"
+          href="~/css/marketplace.css"
+          asp-append-version="true" />
+}
+
+<section>
+
+    <h1>Equipment Marketplace</h1>
+
+    <p class="text-muted">
+        Browse available agricultural equipment.
+    </p>
+
+    <form asp-controller="Marketplace"
+          asp-action="Index"
+          method="get"
+          class="marketplace-filter mb-4">
+
+        <div class="row g-3 align-items-end">
+
+            <div class="col-12 col-md-4">
+                <label class="form-label" for="name">
+                    Equipment Name
+                </label>
+
+                <input type="text"
+                       id="name"
+                       name="name"
+                       value="@Model.Filter.Name"
+                       maxlength="100"
+                       class="form-control"
+                       placeholder="Search equipment..." />
+            </div>
+
+            <div class="col-12 col-md-3">
+                <label class="form-label" for="category">
+                    Category
+                </label>
+
+                <select id="category"
+                        name="category"
+                        class="form-select">
+
+                    <option value="">All Categories</option>
+
+                    <option value="Machinery"
+                            selected="@(Model.Filter.Category == "Machinery")">
+                        Machinery
+                    </option>
+
+                    <option value="Irrigation"
+                            selected="@(Model.Filter.Category == "Irrigation")">
+                        Irrigation
+                    </option>
+
+                    <option value="Farming"
+                            selected="@(Model.Filter.Category == "Farming")">
+                        Farming
+                    </option>
+
+                </select>
+            </div>
+
+            <div class="col-12 col-md-3">
+                <label class="form-label" for="location">
+                    Location
+                </label>
+
+                <input type="text"
+                       id="location"
+                       name="location"
+                       value="@Model.Filter.Location"
+                       maxlength="100"
+                       class="form-control"
+                       placeholder="Enter location..." />
+            </div>
+
+            <div class="col-12 col-md-2 d-grid gap-2">
+
+                <button type="submit" class="btn btn-success">
+                    Search
+                </button>
+
+                <a asp-controller="Marketplace"
+                   asp-action="Index"
+                   class="btn btn-outline-secondary">
+                    Reset
+                </a>
+
+            </div>
+
+        </div>
+
+    </form>
+
+    <p>
+        @Model.Equipment.Count equipment listings
+    </p>
+
+    @if (Model.Equipment.Count == 0)
+    {
+        <div class="alert alert-light border">
+
+            No equipment is currently available.
+
+        </div>
+    }
+    else
+    {
+        <div class="row g-4">
+
+            @foreach (var equipment in Model.Equipment)
+            {
+                var image = string.IsNullOrWhiteSpace(
+                    equipment.ImageUrl)
+                    ? fallback
+                    : equipment.ImageUrl;
+
+                <div class="col-12 col-md-6 col-lg-4">
+
+                    <div class="card equipment-card h-100">
+
+                        <img src="@image"
+                             class="card-img-top equipment-image"
+                             alt="@equipment.Name"
+                             onerror="this.onerror=null;this.src='@fallback';" />
+
+                        <div class="card-body">
+
+                            <h4>@equipment.Name</h4>
+
+                            <p class="text-muted">
+                                @equipment.Category
+                            </p>
+
+                            <p>@equipment.Location</p>
+
+                            <p class="equipment-price">
+                                ₹@(equipment.PricePerDay.ToString("N2"))
+                                / day
+                            </p>
+
+                            <a asp-controller="Marketplace"
+                               asp-action="Details"
+                               asp-route-id="@equipment.Id"
+                               class="btn btn-success w-100">
+                                View Details
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            }
+
+        </div>
+    }
+
+</section>
