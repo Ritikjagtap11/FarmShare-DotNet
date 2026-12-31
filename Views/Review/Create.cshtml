@@ -14,8 +14,7 @@
             Share your equipment rental experience.
         </p>
 
-        <form asp-controller="Review"
-              asp-action="Create"
+        <form action="@Url.Content("~/review/create")"
               method="post">
 
             @Html.AntiForgeryToken()
