@@ -68,9 +68,9 @@ namespace FarmShare.Controllers
             // Redirect according to user role
             return role switch
             {
-                "Farmer" => RedirectToAction("Farmer", "DashboardTest"),
-                "Provider" => RedirectToAction("Provider", "DashboardTest"),
-                "Admin" => RedirectToAction("Admin", "DashboardTest"),
+                "Farmer" => RedirectToAction("Farmer", "Dashboard"),
+                "Provider" => RedirectToAction("Provider", "Dashboard"),
+                "Admin" => RedirectToAction("Admin", "Dashboard"),
                 _ => RedirectToAction(nameof(AccessDenied))
             };
         }

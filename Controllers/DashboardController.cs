@@ -5,7 +5,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace FarmShare.Controllers
 {
     [Authorize]
-    public class DashboardTestController : Controller
+    public class DashboardController : Controller
     {
         [Authorize(Roles = "Farmer")]
         public IActionResult Farmer()

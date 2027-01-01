@@ -66,6 +66,7 @@ secrets.json
 .env
 .env.*
 !.env.example
+appsettings.json
 
 # Certificates and private keys
 *.pfx
